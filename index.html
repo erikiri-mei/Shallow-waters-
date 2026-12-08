@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5ead7">
+  <title>WESH KAYEN? | Algiers City Guide</title>
+
+  <!-- Website styling -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Map styling -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<div class="site-shell">
+
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">WK</span>
+      <span>WESH KAYEN<span class="brand-dot">?</span></span>
+    </a>
+
+    <div class="header-actions">
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="ar">عربي</option>
+      </select>
+      <button class="menu-button" id="menuButton" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="menu-panel" id="menuPanel">
+      <a href="#discover" data-i18n="navDiscover">Découvrir</a>
+      <a href="#community" data-i18n="navCommunity">Plans communautaires</a>
+      <a href="#howto" data-i18n="navHow">Comment participer ?</a>
+      <a href="#mapSection" data-i18n="navMap">Carte</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ALGIERS • DZAYER • الجزائر</span>
+        <p class="hero-kicker">THE CITY IS YOURS TO EXPLORE</p>
+        <h1>Wesh<br>kayen<span>?</span></h1>
+        <p class="hero-description" data-i18n="heroText">
+          Des événements, des rencontres et des plans improvisés.
+          Découvre ce qui se passe à Alger.
+        </p>
+        <div class="hero-buttons">
+          <a class="button button-red" href="#discover" data-i18n="exploreButton">Découvrir les événements</a>
+          <a class="button button-paper" href="#community" data-i18n="makePlanButton">Créer un plan</a>
+        </div>
+        <div class="hero-handwriting">Made with love in Dzayer ✳</div>
+      </div>
+
+      <!-- KASBAH SCRAPBOOK COLLAGE -->
+      <div class="hero-collage" aria-label="Kasbah inspired scrapbook collage">
+        <div class="tile-background"></div>
+
+        <div class="arch-photo">
+          <div class="arch-sky"></div>
+          <div class="arch-door"></div>
+          <span>LA CASBAH</span>
+        </div>
+
+        <div class="tile-card">
+          <div class="tile-pattern">✳ ✦ ✳<br>✦ ✳ ✦<br>✳ ✦ ✳</div>
+          <small>ALGER • 1600</small>
+        </div>
+
+        <div class="postcard">
+          <small>GREETINGS FROM</small>
+          <strong>ALGIERS</strong>
+          <span>الجزائر</span>
+        </div>
+
+        <div class="flower-sticker">✿</div>
+        <div class="tape tape-one"></div>
+        <div class="tape tape-two"></div>
+        <div class="round-stamp">DZ<br>✳</div>
+        <div class="scribble">ya hasra!</div>
+      </div>
+
+      <span class="hero-side-note">A LITTLE CITY GUIDE · EST. 2026</span>
+    </section>
+
+    <div class="ticker">
+      <span>✳ WESH KAYEN ? ✳ EVENTS ✳ PEOPLE ✳ PLANS ✳ ALGIERS ✳ DZAYER ✳ WESH KAYEN ? ✳ EVENTS ✳ PEOPLE ✳ PLANS ✳ ALGIERS ✳ </span>
+    </div>
+
+    <!-- INTRO -->
+    <section class="intro-row">
+      <div>
+        <span class="eyebrow">YOUR CITY, YOUR STORIES</span>
+        <h2 data-i18n="introTitle">Alger bouge.<br>Tu viens ?</h2>
+      </div>
+      <p data-i18n="introText">
+        Concerts, expos, festivals ou sorties entre amis.
+        Trouve ton prochain plan, ou crée-en un toi-même.
+      </p>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events-section" id="discover">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / WHAT'S ON?</span>
+          <h2 data-i18n="eventsTitle">À découvrir</h2>
+        </div>
+        <span class="hand-note">Don't stay home! ↗</span>
+      </div>
+
+      <div class="tools-row">
+        <input id="eventSearch" type="search" placeholder="Search events..." aria-label="Search events">
+        <select id="eventCategory" aria-label="Filter events">
+          <option value="all">All categories</option>
+          <option value="music">Music</option>
+          <option value="culture">Culture</option>
+          <option value="business">Exhibitions</option>
+          <option value="tech">Tech & conferences</option>
+        </select>
+      </div>
+
+      <p class="event-count" id="eventCount"></p>
+      <div class="events-grid" id="eventsGrid"></div>
+
+      <p class="source-note">
+        Event details are examples collected from the sources linked on each card.
+        Check dates, access and ticket availability with the organiser before attending.
+      </p>
+    </section>
+
+    <!-- COMMUNITY PLANS -->
+    <section class="community-section" id="community">
+      <div class="community-intro">
+        <span class="eyebrow">02 / YOUR IDEA, YOUR PEOPLE</span>
+        <h2>Not an official event?<br><em>Make it a plan.</em></h2>
+        <p>
+          Planning a picnic, a museum visit, a photo walk or a study session?
+          Post your idea and invite people to join.
+        </p>
+        <div class="community-stamp">OPEN TO EVERYONE ✳</div>
+      </div>
+
+      <div class="create-plan-paper">
+        <div class="paper-tape"></div>
+        <span class="eyebrow">THE COMMUNITY NOTICEBOARD</span>
+        <h3>Got a plan?</h3>
+        <p>Put it out there. Your next favourite memory might start here.</p>
+        <button class="button button-red" id="showPlanForm">
+          + Create a community plan
+        </button>
+      </div>
+
+      <form id="planForm" class="plan-form" hidden>
+        <div class="form-heading">
+          <div>
+            <span class="eyebrow">MAKE SOMETHING HAPPEN</span>
+            <h3>Create your invitation</h3>
+          </div>
+          <button type="button" class="close-form" id="closePlanForm" aria-label="Close">×</button>
+        </div>
+
+        <label for="planTitle">What are you planning?</label>
+        <input id="planTitle" required maxlength="70" placeholder="e.g. Sunset photo walk">
+
+        <label for="planDescription">Tell people about it</label>
+        <textarea id="planDescription" required maxlength="500" rows="3" placeholder="What's the idea? What will everyone do?"></textarea>
+
+        <div class="form-grid">
+          <div>
+            <label for="planDate">Date</label>
+            <input id="planDate" type="date" required>
+          </div>
+          <div>
+            <label for="planTime">Starting time</label>
+            <input id="planTime" type="time" required>
+          </div>
+        </div>
+
+        <label for="planPlace">Meeting place</label>
+        <input id="planPlace" required maxlength="100" placeholder="e.g. Jardin d'Essai, main entrance">
+
+        <label for="planRequirements">Requirements / what to bring</label>
+        <textarea id="planRequirements" rows="2" maxlength="300" placeholder="Bring water, comfortable shoes..."></textarea>
+
+        <div class="form-grid">
+          <div>
+            <label for="planCost">Cost</label>
+            <select id="planCost">
+              <option value="Free">Free</option>
+              <option value="Paid">Paid / shared costs</option>
+            </select>
+          </div>
+          <div>
+            <label for="planSpots">Maximum people</label>
+            <input id="planSpots" type="number" min="2" max="100" value="8" required>
+          </div>
+        </div>
+
+        <label for="planOrganizer">Organiser nickname</label>
+        <input id="planOrganizer" maxlength="35" placeholder="e.g. Amel" required>
+
+        <button type="submit" class="button button-red">Publish my plan ✳</button>
+        <p class="form-footnote">
+          Demo project: your plan is saved only in this browser. Don't post private
+          contact details or sensitive personal information.
+        </p>
+      </form>
+
+      <div class="community-board-heading">
+        <h3>Plans made by people like you</h3>
+        <span class="hand-note">Little ideas, big days</span>
+      </div>
+      <div class="community-grid" id="communityGrid"></div>
+      <p id="emptyPlans" class="empty-message">No plans yet. Be the first to pin one up!</p>
+    </section>
+
+    <!-- HOW TO -->
+    <section class="how-section" id="howto">
+      <div class="how-title">
+        <span class="eyebrow">03 / HOW DOES IT WORK?</span>
+        <h2>From "we should go" to "see you there!"</h2>
+        <p>Making a plan is easy. Here's how.</p>
+      </div>
+
+      <div class="how-steps">
+        <article class="how-step">
+          <span>01</span>
+          <h3>Dream it up</h3>
+          <p>Think of something fun: a picnic, a walk, a game night or a little adventure.</p>
+        </article>
+        <article class="how-step">
+          <span>02</span>
+          <h3>Set the details</h3>
+          <p>Choose a date, time and public meeting point. Add requirements and a participant limit.</p>
+        </article>
+        <article class="how-step">
+          <span>03</span>
+          <h3>Post your plan</h3>
+          <p>Fill in the form and publish. Your invitation appears on the community board.</p>
+        </article>
+        <article class="how-step">
+          <span>04</span>
+          <h3>Find your people</h3>
+          <p>Visitors can press "I'd like to join" to show interest in your plan.</p>
+        </article>
+      </div>
+      <a href="#community" class="button button-teal">Okay, let's make a plan!</a>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section" id="mapSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / FIND YOUR WAY</span>
+          <h2>Algiers on the map</h2>
+        </div>
+        <span class="hand-note">Meet me there ↗</span>
+      </div>
+      <div id="map"></div>
+      <p class="map-caption">Map markers show example event locations. Confirm the exact venue with the organiser.</p>
+    </section>
+
+    <!-- SAVED -->
+    <section class="saved-section" id="saved">
+      <span class="eyebrow">05 / YOUR LITTLE COLLECTION</span>
+      <h2>Saved for later</h2>
+      <p>Keep the events you don't want to forget.</p>
+      <div class="events-grid" id="savedGrid"></div>
+      <p id="emptySaved">Your saved events will appear here.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="faq-title">
+        <span class="eyebrow">06 / THE LITTLE FAQ</span>
+        <h2>Questions?<br>We've got you.</h2>
+        <p>A few things to know before you head out.</p>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Is WESH KAYEN free to use?</summary>
+          <p>Yes! Discovering events and creating a community plan on this demo website is free. Some listed events may charge admission.</p>
+        </details>
+        <details>
+          <summary>Can I organise my own outing?</summary>
+          <p>Absolutely. Open the Community Plans section, fill in the form and publish your invitation.</p>
+        </details>
+        <details>
+          <summary>Can I join someone else's plan?</summary>
+          <p>In this prototype, you can press the join button to register your interest on this device. It is a demonstration, not a real booking.</p>
+        </details>
+        <details>
+          <summary>Are the events verified?</summary>
+          <p>Event details are provided with source links, but this school-project demo does not independently verify organisers, dates, tickets or changes. Check the original source before attending.</p>
+        </details>
+        <details>
+          <summary>Can I save an event?</summary>
+          <p>Yes. Use the heart button on an event card. Your saved list is stored in this browser.</p>
+        </details>
+        <details>
+          <summary>Does the countdown update?</summary>
+          <p>Yes. It calculates the time remaining until the event's listed start date and time.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="contact-paper">
+        <span class="eyebrow">07 / SAY HELLO</span>
+        <h2>Got something to share?</h2>
+        <p>Found an event we missed? Have an idea for the website? We'd love to hear it.</p>
+        <div class="contact-details">
+          <span>✉ hello@weshkayen.example</span>
+          <span>◎ @weshkayen.dz (demo account)</span>
+          <span>⌖ Algiers, Algeria</span>
+        </div>
+        <p class="contact-disclaimer">
+          School-project concept. These are demonstration contact details, not active accounts.
+        </p>
+      </div>
+      <div class="contact-decoration">
+        <span>✳</span>
+        <strong>See you<br>around, Dzayer!</strong>
+        <small>مع السلامة · À bientôt</small>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#home">WESH KAYEN? ✳</a>
+    <span>Made for Algiers, with love.</span>
+    <a href="#home">Back to top ↑</a>
+    <small>School project prototype · 2026</small>
+  </footer>
+
+</div>
+
+<!-- EVENT DETAILS POPUP -->
+<div class="event-modal" id="eventModal">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- MAP SCRIPT -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- YOUR WEBSITE INTERACTIONS -->
+<script src="./script.js"></script>
+
+</body>
+        </html>
